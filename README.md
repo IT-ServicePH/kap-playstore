@@ -1,7 +1,7 @@
 # KAP Playstore
 Next.js 14 + Supabase, deployed on Vercel.
 
-1. Supabase: create project, run `supabase/schema.sql` in the SQL editor.
+1. Supabase: create project, run `supabase/schema.sql` THEN `supabase/seed.sql` in the SQL editor to fill the homepage.
 2. Push this folder to a new GitHub repo.
 3. Vercel: Import the repo, then add Environment Variables (Settings > Environment Variables):
    `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD`. Deploy.
