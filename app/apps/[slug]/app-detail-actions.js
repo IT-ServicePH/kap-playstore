@@ -1,6 +1,6 @@
 'use client';
 
-export default function AppDetailActions({ appName, downloadUrl }) {
+export default function AppDetailActions({ appId, appName, downloadUrl }) {
   async function shareApp() {
     const data = { title: appName + ' – KAP Playstore', text: 'View ' + appName + ' on KAP Playstore', url: window.location.href };
     try {
@@ -16,7 +16,7 @@ export default function AppDetailActions({ appName, downloadUrl }) {
 
   return <div className="detail-actions catalog-actions">
     {downloadUrl
-      ? <a className="primary-action" href={downloadUrl} target="_blank" rel="noopener noreferrer">Download APK ↗</a>
+      ? <a className="primary-action" href={`/api/download/${encodeURIComponent(appId)}`} target="_blank" rel="noopener noreferrer">Download APK ↗</a>
       : <span className="primary-action action-disabled" aria-disabled="true">APK link unavailable</span>}
     <button className="secondary-action" type="button" onClick={shareApp}>Share app ↗</button>
   </div>;
