@@ -40,7 +40,7 @@ export default async function AppDetailsPage({ params }) {
       </div>
     </div>
 
-    <AppDetailActions appName={app.name} downloadUrl={releaseUrl} />
+    <AppDetailActions appId={app.id} appName={app.name} downloadUrl={releaseUrl} />
 
     <section className="detail-section">
       <h2>App preview</h2>
