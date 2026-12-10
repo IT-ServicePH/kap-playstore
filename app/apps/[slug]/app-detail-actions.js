@@ -1,0 +1,23 @@
+'use client';
+
+export default function AppDetailActions({ appName, downloadUrl }) {
+  async function shareApp() {
+    const data = { title: appName + ' – KAP Playstore', text: 'View ' + appName + ' on KAP Playstore', url: window.location.href };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(data.url);
+        alert('App page link copied.');
+      } else window.prompt('Copy this app page link:', data.url);
+    } catch (error) {
+      if (error?.name !== 'AbortError') window.prompt('Copy this app page link:', data.url);
+    }
+  }
+
+  return <div className="detail-actions catalog-actions">
+    {downloadUrl
+      ? <a className="primary-action" href={downloadUrl} target="_blank" rel="noopener noreferrer">Download APK ↗</a>
+      : <span className="primary-action action-disabled" aria-disabled="true">APK link unavailable</span>}
+    <button className="secondary-action" type="button" onClick={shareApp}>Share app ↗</button>
+  </div>;
+}
