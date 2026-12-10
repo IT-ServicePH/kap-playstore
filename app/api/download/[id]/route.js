@@ -48,7 +48,7 @@ function deviceDetails(headers) {
 
 export async function GET(request, { params }) {
   const id = String(params?.id || '');
-  if (!/^\\d+$/.test(id)) return new Response('App not found', { status: 404 });
+  if (!/^[0-9]+$/.test(id)) return new Response('App not found', { status: 404 });
 
   const db = admin();
   const { data: app, error } = await db
