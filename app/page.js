@@ -62,12 +62,23 @@ export default async function Home({ searchParams }) {
         <div className="row">
           {list.map(a => {
             const isPaylinks = a.id === 'gcash-paylinks';
-            return <a className="app" key={a.id} href={isPaylinks ? '/apps/gcash-paylinks' : (a.store_url || '#')} target={!isPaylinks && a.store_url ? '_blank' : undefined} rel={!isPaylinks && a.store_url ? 'noopener noreferrer' : undefined}>
-              {isPaylinks
-                ? <div className="ico paylinks-ico" aria-label="GCash Paylinks app icon"><span>₱</span></div>
-                : <div className="ico" style={a.icon_url ? { backgroundImage: `url(${a.icon_url})` } : {}}>{!a.icon_url && a.name[0]}</div>}
+            if (isPaylinks) {
+              return <div className="app app-paylinks" key={a.id}>
+                <a className="app-main" href="/apps/gcash-paylinks">
+                  <div className="ico paylinks-ico" aria-label="GCash Paylinks app icon"><span>₱</span></div>
+                  <b>{a.name}</b>
+                  <small>Finance · PWA</small>
+                </a>
+                <div className="app-pwa-actions">
+                  <a className="pwa-open" href="https://gcash-paylinks.vercel.app/" target="_blank" rel="noopener noreferrer">Open PWA ↗</a>
+                  <a className="pwa-install" href="/apps/gcash-paylinks">Install PWA</a>
+                </div>
+              </div>;
+            }
+            return <a className="app" key={a.id} href={a.store_url || '#'} target={a.store_url ? '_blank' : undefined} rel={a.store_url ? 'noopener noreferrer' : undefined}>
+              <div className="ico" style={a.icon_url ? { backgroundImage: `url(${a.icon_url})` } : {}}>{!a.icon_url && a.name[0]}</div>
               <b>{a.name}</b>
-              <small>{isPaylinks ? 'Finance · PWA' : `${Number(a.rating).toFixed(1)} ★`}</small>
+              <small>{`${Number(a.rating).toFixed(1)} ★`}</small>
             </a>;
           })}
         </div>
