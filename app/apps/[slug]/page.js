@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { supabase } from '../../../../lib/supabase';
-import { getAppPresentation, slugify } from '../../../../lib/app-details';
+import { supabase } from '../../../lib/supabase';
+import { getAppPresentation, slugify } from '../../../lib/app-details';
 import AppDetailActions from './app-detail-actions';
 
 export const dynamic = 'force-dynamic';
