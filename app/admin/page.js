@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-const blank = { name: '', developer: '', category: 'apps', section: 'suggested', rating: 4.0, icon_url: '', store_url: '', description: '', published: true };
+const blank = { name: '', developer: '', category: 'apps', section: 'suggested', rating: 4.0, icon_url: '', store_url: '', repo_url: '', description: '', published: true };
 const call = (body) => fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(async r => ({ ok: r.ok, ...(await r.json()) }));
 export default function Admin() {
   const [apps, setApps] = useState(null), [pw, setPw] = useState(''), [msg, setMsg] = useState(''), [f, setF] = useState(blank);
@@ -21,7 +21,8 @@ export default function Admin() {
       <select value={f.section} onChange={set('section')}>{['featured', 'suggested', 'top'].map(c => <option key={c}>{c}</option>)}</select>
       <input type="number" step="0.1" min="0" max="5" value={f.rating} onChange={set('rating')} />
       <input placeholder="Icon image URL" value={f.icon_url || ''} onChange={set('icon_url')} />
-      <input placeholder="Store / download URL" value={f.store_url || ''} onChange={set('store_url')} />
+      <input placeholder="APK download / GitHub Release URL (public)" value={f.store_url || ''} onChange={set('store_url')} />
+      <input placeholder="GitHub source repository URL (admin only)" value={f.repo_url || ''} onChange={set('repo_url')} />
       <textarea placeholder="Description" value={f.description || ''} onChange={set('description')} />
       <label><input type="checkbox" checked={f.published} onChange={set('published')} style={{ width: 'auto' }} /> Published</label><br />
       <button className="btn">{f.id ? 'Update app' : 'Add app'}</button> {f.id && <button type="button" className="btn alt" onClick={() => setF(blank)}>Cancel</button>}
