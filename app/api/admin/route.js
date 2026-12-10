@@ -8,8 +8,15 @@ const FIELDS = ['name', 'developer', 'category', 'section', 'rating', 'icon_url'
 const json = (d, s = 200) => Response.json(d, { status: s });
 export async function GET() {
   if (!authed()) return json({ error: 'Unauthorized' }, 401);
-  const { data, error } = await admin().from('apps').select('*').order('created_at', { ascending: false });
-  return error ? json({ error: error.message }, 500) : json(data);
+  const db = admin();
+  const [{ data, error }, { data: repos, error: repoError }] = await Promise.all([
+    db.from('apps').select('*').order('created_at', { ascending: false }),
+    db.from('app_repositories').select('app_id, repo_url'),
+  ]);
+  if (error) return json({ error: error.message }, 500);
+  if (repoError) return json({ error: 'Private repository storage is not ready. Run supabase/app-repositories.sql in Supabase SQL Editor.' }, 500);
+  const repoByApp = new Map((repos || []).map((r) => [String(r.app_id), r.repo_url]));
+  return json((data || []).map((app) => ({ ...app, repo_url: repoByApp.get(String(app.id)) || '' })));
 }
 export async function POST(req) {
   const b = await req.json().catch(() => ({}));
@@ -25,8 +32,13 @@ export async function POST(req) {
   if (b.action === 'save') {
     const row = Object.fromEntries(FIELDS.filter(f => f in b.app).map(f => [f, b.app[f]]));
     if (!row.name?.trim()) return json({ error: 'Name is required' }, 400);
-    const { error } = b.app.id ? await db.from('apps').update(row).eq('id', b.app.id) : await db.from('apps').insert(row);
-    return error ? json({ error: error.message }, 500) : json({ ok: true });
+    const repoUrl = String(b.app.repo_url || '').trim();
+    if (repoUrl && !/^https:\/\/(www\.)?github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/i.test(repoUrl)) return json({ error: 'Enter a valid GitHub repository URL.' }, 400);
+    const result = b.app.id ? await db.from('apps').update(row).eq('id', b.app.id).select('id').single() : await db.from('apps').insert(row).select('id').single();
+    if (result.error) return json({ error: result.error.message }, 500);
+    const appId = result.data.id;
+    const repoResult = repoUrl ? await db.from('app_repositories').upsert({ app_id: appId, repo_url: repoUrl, updated_at: new Date().toISOString() }, { onConflict: 'app_id' }) : await db.from('app_repositories').delete().eq('app_id', appId);
+    return repoResult.error ? json({ error: 'App saved, but repository URL could not be saved: ' + repoResult.error.message }, 500) : json({ ok: true });
   }
   return json({ error: 'Unknown action' }, 400);
 }
