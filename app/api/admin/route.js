@@ -41,7 +41,7 @@ export async function POST(req) {
     const row = Object.fromEntries(FIELDS.filter(f => f in b.app).map(f => [f, b.app[f]]));
     if (!row.name?.trim()) return json({ error: 'Name is required' }, 400);
     const repoUrl = String(b.app.repo_url || '').trim();
-    if (repoUrl && !/^https:\/\/(www\\.)?github\\.com\\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/i.test(repoUrl)) return json({ error: 'Enter a valid GitHub repository URL.' }, 400);
+    if (repoUrl) { let parsed; try { parsed = new URL(repoUrl); } catch { return json({ error: 'Enter a valid GitHub repository URL.' }, 400); } if (parsed.protocol !== 'https:' || !['github.com', 'www.github.com'].includes(parsed.hostname) || parsed.pathname.split('/').filter(Boolean).length !== 2) return json({ error: 'Enter a valid GitHub repository URL.' }, 400); }
     const result = b.app.id ? await db.from('apps').update(row).eq('id', b.app.id).select('id').single() : await db.from('apps').insert(row).select('id').single();
     if (result.error) return json({ error: result.error.message }, 500);
     const appId = result.data.id;
