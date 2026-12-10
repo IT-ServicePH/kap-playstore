@@ -28,7 +28,7 @@ header{background:var(--gd);color:#fff;text-align:center;padding:18px 0;font-wei
 .detail-head p{margin:0;color:var(--mu);font-size:13px}
 .pwa-badge{display:inline-flex;align-items:center;gap:6px;background:#e2f3ed;color:#075e46;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:700}
 .detail-actions{display:flex;gap:9px;margin:18px 0 22px}
-.detail-actions a,.detail-actions button{flex:1;min-width:0;text-align:center;text-decoration:none;border:0;border-radius:8px;padding:12px 8px;font:600 14px inherit;cursor:pointer}
+.detail-actions a,.detail-actions button{flex:1;min-width:0;text-align:center;text-decoration:none;border:0;border-radius:8px;padding:12px 8px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .primary-action{background:var(--g);color:#fff}.secondary-action{background:#fff;color:var(--g);border:1px solid var(--g)!important}
 .detail-section{margin:22px 0}.detail-section h2{font-size:17px;margin:0 0 10px}.detail-section p{color:#4b5054;line-height:1.6;margin:0;font-size:14px}
 .preview-panel{border-radius:18px;background:linear-gradient(145deg,#e9f8f2,#d6eee4);padding:16px;min-height:190px;display:flex;align-items:center;justify-content:center}
