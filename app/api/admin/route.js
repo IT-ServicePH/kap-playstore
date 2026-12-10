@@ -9,14 +9,21 @@ const json = (d, s = 200) => Response.json(d, { status: s });
 export async function GET() {
   if (!authed()) return json({ error: 'Unauthorized' }, 401);
   const db = admin();
-  const [{ data, error }, { data: repos, error: repoError }] = await Promise.all([
+  const [{ data, error }, { data: repos, error: repoError }, { data: counts, error: countError }] = await Promise.all([
     db.from('apps').select('*').order('created_at', { ascending: false }),
     db.from('app_repositories').select('app_id, repo_url'),
+    db.from('app_download_counts').select('app_id, download_count'),
   ]);
   if (error) return json({ error: error.message }, 500);
   if (repoError) return json({ error: 'Private repository storage is not ready. Run supabase/app-repositories.sql in Supabase SQL Editor.' }, 500);
+  if (countError) return json({ error: 'Download tracking is not ready. Run supabase/app-downloads.sql in Supabase SQL Editor.' }, 500);
   const repoByApp = new Map((repos || []).map((r) => [String(r.app_id), r.repo_url]));
-  return json((data || []).map((app) => ({ ...app, repo_url: repoByApp.get(String(app.id)) || '' })));
+  const countByApp = new Map((counts || []).map((r) => [String(r.app_id), Number(r.download_count || 0)]));
+  return json((data || []).map((app) => ({
+    ...app,
+    repo_url: repoByApp.get(String(app.id)) || '',
+    download_count: countByApp.get(String(app.id)) || 0,
+  })));
 }
 export async function POST(req) {
   const b = await req.json().catch(() => ({}));
