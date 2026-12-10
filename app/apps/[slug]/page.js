@@ -84,7 +84,6 @@ export default async function AppDetailsPage({ params }) {
         <div><small>Release</small><b>{releaseUrl ? (isGithubRelease ? 'GitHub Release' : 'APK download link') : 'Not provided yet'}</b></div>
         <div><small>Publisher</small><b>KAP Playstore listing</b></div>
       </div>
-      {releaseUrl && <p className="release-url-line"><b>Release link:</b> <a href={releaseUrl} target="_blank" rel="noopener noreferrer">{releaseUrl}</a></p>}
     </section>
     <p className="catalog-disclaimer">App descriptions and previews are provided for catalog information. Always review the publisher and release details before installing an APK.</p>
   </main>;
