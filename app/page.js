@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase';
+import { slugify } from '../lib/app-details';
 
 export const dynamic = 'force-dynamic';
 
@@ -75,7 +76,7 @@ export default async function Home({ searchParams }) {
                 </div>
               </div>;
             }
-            return <a className="app" key={a.id} href={a.store_url || '#'} target={a.store_url ? '_blank' : undefined} rel={a.store_url ? 'noopener noreferrer' : undefined}>
+            return <a className="app" key={a.id} href={`/apps/${slugify(a.name)}`}>
               <div className="ico" style={a.icon_url ? { backgroundImage: `url(${a.icon_url})` } : {}}>{!a.icon_url && a.name[0]}</div>
               <b>{a.name}</b>
               <small>{`${Number(a.rating).toFixed(1)} ★`}</small>
