@@ -27,7 +27,7 @@ export default function Admin() {
       <label><input type="checkbox" checked={f.published} onChange={set('published')} style={{ width: 'auto' }} /> Published</label><br />
       <button className="btn">{f.id ? 'Update app' : 'Add app'}</button> {f.id && <button type="button" className="btn alt" onClick={() => setF(blank)}>Cancel</button>}
       <p>{msg}</p></form>
-    {apps.map(a => (<div className="item" key={a.id}><span>{a.name} <small>({a.category}{a.published ? '' : ', hidden'})</small></span>
+    {apps.map(a => (<div className="item" key={a.id}><span>{a.name} <small>({a.category}{a.published ? '' : ', hidden'} · {Number(a.download_count || 0).toLocaleString()} downloads)</small></span>
       <span><button className="btn alt" onClick={() => setF(a)}>Edit</button> <button className="btn del" onClick={() => del(a.id)}>Delete</button></span></div>))}
     <p><button className="btn alt" onClick={async () => { await call({ action: 'logout' }); setApps(null); }}>Sign out</button></p></div>);
 }
