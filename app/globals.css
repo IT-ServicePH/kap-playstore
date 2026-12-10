@@ -3,8 +3,8 @@
 header{background:var(--gd);color:#fff;text-align:center;padding:18px 0;font-weight:700;letter-spacing:1px}
 .top{background:var(--g);padding:12px 12px 0}
 .search{display:flex;background:#fff;border-radius:4px;padding:0 12px}
-.search input{flex:1;border:0;outline:0;padding:14px 0;font-size:16px}
-.tabs{display:flex;overflow-x:auto;margin-top:6px}
+.search input{flex:1;border:0;outline:0;padding:14px 0;font-size:16px;min-width:0}
+.tabs{display:flex;overflow-x:auto;margin-top:6px;scrollbar-width:none}
 .tabs a{color:#b7dbcf;padding:14px 16px;text-decoration:none;font-weight:500;white-space:nowrap}
 .tabs a.on{color:#fff;border-bottom:3px solid #fff}
 .card{background:#fff;margin:12px;border-radius:4px;padding:16px;box-shadow:0 1px 2px #0002}
@@ -12,6 +12,8 @@ header{background:var(--gd);color:#fff;text-align:center;padding:18px 0;font-wei
 .row{display:flex;gap:14px;overflow-x:auto;padding-bottom:4px}
 .app{flex:0 0 112px;color:inherit;text-decoration:none;font-size:13px}
 .ico{width:112px;height:112px;border-radius:22px;background:#e0e7e4 center/cover;display:grid;place-items:center;font-size:40px;color:var(--g);margin-bottom:8px}
+.paylinks-ico{background:linear-gradient(145deg,#00a86b,#006b50);color:white;box-shadow:inset 0 0 0 1px #ffffff30}
+.paylinks-ico span{width:58px;height:58px;border:3px solid #fff;border-radius:19px;display:grid;place-items:center;font-size:38px;font-weight:800}
 .app b{font-weight:400;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .app small{color:var(--mu)}
 .empty{text-align:center;color:var(--mu);padding:40px 16px}
@@ -19,3 +21,22 @@ header{background:var(--gd);color:#fff;text-align:center;padding:18px 0;font-wei
 .btn{background:var(--g);color:#fff;border:0;padding:12px 16px;border-radius:4px;font:inherit;cursor:pointer}
 .btn.alt{background:#fff;color:var(--g);border:1px solid var(--g)}.btn.del{background:#b3261e}
 .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eee}
+.app-detail{padding:18px 16px 40px}
+.detail-head{display:flex;align-items:center;gap:16px;margin:12px 0 20px}
+.detail-icon{width:88px;height:88px;flex:0 0 88px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#00a86b,#006b50);color:#fff;font-size:48px;font-weight:800;box-shadow:0 6px 18px #006b5028}
+.detail-head h1{font-size:23px;line-height:1.2;margin:0 0 6px}
+.detail-head p{margin:0;color:var(--mu);font-size:13px}
+.pwa-badge{display:inline-flex;align-items:center;gap:6px;background:#e2f3ed;color:#075e46;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:700}
+.detail-actions{display:flex;gap:9px;margin:18px 0 22px}
+.detail-actions a,.detail-actions button{flex:1;min-width:0;text-align:center;text-decoration:none;border:0;border-radius:8px;padding:12px 8px;font:600 14px inherit;cursor:pointer}
+.primary-action{background:var(--g);color:#fff}.secondary-action{background:#fff;color:var(--g);border:1px solid var(--g)!important}
+.detail-section{margin:22px 0}.detail-section h2{font-size:17px;margin:0 0 10px}.detail-section p{color:#4b5054;line-height:1.6;margin:0;font-size:14px}
+.preview-panel{border-radius:18px;background:linear-gradient(145deg,#e9f8f2,#d6eee4);padding:16px;min-height:190px;display:flex;align-items:center;justify-content:center}
+.preview-screen{width:190px;background:#fff;border-radius:14px;padding:14px;box-shadow:0 8px 28px #003d2c20;text-align:center}
+.preview-screen .preview-logo{width:42px;height:42px;border-radius:13px;background:#008b61;color:white;display:grid;place-items:center;margin:0 auto 9px;font-size:24px;font-weight:800}
+.preview-screen strong{font-size:13px}.preview-screen small{display:block;color:var(--mu);font-size:10px;margin-top:4px}
+.preview-link{margin-top:12px;background:#e7f5ef;border-radius:7px;padding:9px;color:#006b50;font-size:11px}
+.install-help{background:#fff;border:1px solid #e2e7e4;border-radius:10px;padding:14px;margin-top:12px}
+.install-help ol{padding-left:20px;margin:8px 0;color:#4b5054;font-size:13px;line-height:1.7}
+.app-url{display:block;overflow-wrap:anywhere;color:var(--g);font-size:13px}
+@media(min-width:700px){body{max-width:760px}.app-detail{padding:28px 32px 48px}.preview-panel{min-height:240px}.detail-head h1{font-size:28px}}
