@@ -125,7 +125,7 @@ header{background:var(--gd);color:#fff;text-align:center;padding:18px 0;font-wei
   display:flex;align-items:center;justify-content:center;
   min-height:48px;padding:13px 10px;border:1px solid var(--g);
   border-radius:10px;background:#fff;color:var(--g);
-  text-align:center;text-decoration:none;font:600 14px/1.25 inherit;
+  text-align:center;text-decoration:none;font-family:inherit;font-size:14px;font-weight:600;line-height:1.25;
   overflow-wrap:anywhere;
 }
 .catalog-actions .website-action.action-disabled{
