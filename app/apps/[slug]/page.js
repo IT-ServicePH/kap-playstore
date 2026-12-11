@@ -26,6 +26,7 @@ export default async function AppDetailsPage({ params }) {
 
   const presentation = getAppPresentation(app);
   const releaseUrl = typeof app.store_url === 'string' && /^https?:\/\//i.test(app.store_url) ? app.store_url : '';
+  const websiteUrl = typeof app.website_url === 'string' && /^https?:\/\//i.test(app.website_url) ? app.website_url : '';
   const isGithubRelease = releaseUrl.includes('github.com') || releaseUrl.includes('githubusercontent.com');
 
   return <main className="app-detail catalog-detail">
@@ -40,7 +41,7 @@ export default async function AppDetailsPage({ params }) {
       </div>
     </div>
 
-    <AppDetailActions appId={app.id} appName={app.name} downloadUrl={releaseUrl} />
+    <AppDetailActions appId={app.id} appName={app.name} downloadUrl={releaseUrl} websiteUrl={websiteUrl} />
 
     <section className="detail-section">
       <h2>App preview</h2>
@@ -82,6 +83,7 @@ export default async function AppDetailsPage({ params }) {
         <div><small>Rating</small><b>{Number(app.rating || 0).toFixed(1)} / 5</b></div>
         <div><small>Platform</small><b>Android</b></div>
         <div><small>Release</small><b>{releaseUrl ? (isGithubRelease ? 'GitHub Release' : 'APK download link') : 'Not provided yet'}</b></div>
+        <div><small>Website</small><b>{websiteUrl ? 'Available' : 'Coming soon'}</b></div>
         <div><small>Publisher</small><b>KAP Playstore listing</b></div>
       </div>
     </section>
