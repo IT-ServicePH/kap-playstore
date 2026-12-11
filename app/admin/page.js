@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-const blank = { name: '', developer: '', category: 'apps', section: 'suggested', rating: 4.0, icon_url: '', store_url: '', repo_url: '', description: '', published: true };
+const blank = { name: '', developer: '', category: 'apps', section: 'suggested', rating: 4.0, icon_url: '', store_url: '', website_url: '', repo_url: '', description: '', published: true };
 const call = (body) => fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(async r => ({ ok: r.ok, ...(await r.json()) }));
 export default function Admin() {
   const [payload, setPayload] = useState(null), [pw, setPw] = useState(''), [msg, setMsg] = useState(''), [f, setF] = useState(blank);
@@ -24,9 +24,10 @@ export default function Admin() {
       <input type="number" step="0.1" min="0" max="5" value={f.rating} onChange={set('rating')} />
       <input placeholder="Icon image URL" value={f.icon_url || ''} onChange={set('icon_url')} />
       <input placeholder="APK download / GitHub Release URL (public)" value={f.store_url || ''} onChange={set('store_url')} />
+      <input type="url" placeholder="Website URL (https://...)" value={f.website_url || ''} onChange={set('website_url')} />
       <input placeholder="GitHub source repository URL (admin only)" value={f.repo_url || ''} onChange={set('repo_url')} />
       <textarea placeholder="Description" value={f.description || ''} onChange={set('description')} />
-      <label><input type="checkbox" checked={f.published} onChange={set('published')} style={{ width: 'auto' }} /> Published</label><br />
+      <label><input type="checkbox" checked={f.published} onChange={set('published')} style={{ width: 'auto' }} /> Published / visible in store</label><br />
       <button className="btn">{f.id ? 'Update app' : 'Add app'}</button> {f.id && <button type="button" className="btn alt" onClick={() => setF(blank)}>Cancel</button>}
       <p>{msg}</p></form>
     <h2>Download analytics</h2>
@@ -42,6 +43,6 @@ export default function Admin() {
     </div>
     <h2>App management</h2>
     {apps.map(a => (<div className="item" key={a.id}><span>{a.name} <small>({a.category}{a.published ? '' : ', hidden'} · {Number(a.download_count || 0).toLocaleString()} downloads)</small></span>
-      <span><button className="btn alt" onClick={() => setF(a)}>Edit</button> <button className="btn del" onClick={() => del(a.id)}>Delete</button></span></div>))}
+      <span><button className="btn alt" onClick={() => setF({ ...blank, ...a })}>Edit</button> <button className="btn del" onClick={() => del(a.id)}>Delete</button></span></div>))}
     <p><button className="btn alt" onClick={async () => { await call({ action: 'logout' }); setPayload(null); }}>Sign out</button></p></div>);
 }
