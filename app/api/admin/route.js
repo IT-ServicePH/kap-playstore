@@ -4,8 +4,17 @@ import { admin } from '../../../lib/supabase';
 const token = () => createHmac('sha256', process.env.ADMIN_PASSWORD || '').update('kap-admin-session').digest('hex');
 const same = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
 const authed = () => !!process.env.ADMIN_PASSWORD && same(cookies().get('kap_admin')?.value || '', token());
-const FIELDS = ['name', 'developer', 'category', 'section', 'rating', 'icon_url', 'store_url', 'description', 'published'];
+const FIELDS = ['name', 'developer', 'category', 'section', 'rating', 'icon_url', 'store_url', 'website_url', 'description', 'published'];
 const json = (d, s = 200) => Response.json(d, { status: s });
+function validWebUrl(value) {
+  if (!value) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
 export async function GET() {
   if (!authed()) return json({ error: 'Unauthorized' }, 401);
   const db = admin();
@@ -40,6 +49,8 @@ export async function POST(req) {
   if (b.action === 'save') {
     const row = Object.fromEntries(FIELDS.filter(f => f in b.app).map(f => [f, b.app[f]]));
     if (!row.name?.trim()) return json({ error: 'Name is required' }, 400);
+    if (!validWebUrl(String(row.website_url || '').trim())) return json({ error: 'Enter a valid website URL beginning with http:// or https://.' }, 400);
+    if (row.website_url) row.website_url = String(row.website_url).trim();
     const repoUrl = String(b.app.repo_url || '').trim();
     if (repoUrl) { let parsed; try { parsed = new URL(repoUrl); } catch { return json({ error: 'Enter a valid GitHub repository URL.' }, 400); } if (parsed.protocol !== 'https:' || !['github.com', 'www.github.com'].includes(parsed.hostname) || parsed.pathname.split('/').filter(Boolean).length !== 2) return json({ error: 'Enter a valid GitHub repository URL.' }, 400); }
     const result = b.app.id ? await db.from('apps').update(row).eq('id', b.app.id).select('id').single() : await db.from('apps').insert(row).select('id').single();
