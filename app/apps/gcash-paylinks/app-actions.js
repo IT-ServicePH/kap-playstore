@@ -35,7 +35,7 @@ export default function AppActions() {
 
   return <>
     <div className="detail-actions">
-      <a className="primary-action" href={APP_URL} target="_blank" rel="noopener noreferrer">Open App ↗</a>
+      <a className="primary-action" href={APP_URL} target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
       <button className="secondary-action" type="button" onClick={installApp}>Install App</button>
       <button className="secondary-action" type="button" onClick={shareApp}>Share</button>
     </div>
