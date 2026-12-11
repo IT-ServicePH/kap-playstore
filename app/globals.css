@@ -117,3 +117,21 @@ header{background:var(--gd);color:#fff;text-align:center;padding:18px 0;font-wei
 .catalog-detail .info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:380px){.catalog-actions{grid-template-columns:1fr}.catalog-actions>a,.catalog-actions>button{min-height:46px}.detail-head{gap:12px}.detail-icon{width:72px;height:72px;flex-basis:72px;font-size:40px}}
 @media(min-width:700px){.catalog-detail{max-width:760px}.catalog-detail .detail-section{margin:30px 0}.download-privacy-note{font-size:12px}}
+
+
+/* Website action shared by every app listing, including unreleased apps */
+.catalog-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+.catalog-actions .website-action{
+  display:flex;align-items:center;justify-content:center;
+  min-height:48px;padding:13px 10px;border:1px solid var(--g);
+  border-radius:10px;background:#fff;color:var(--g);
+  text-align:center;text-decoration:none;font:600 14px/1.25 inherit;
+  overflow-wrap:anywhere;
+}
+.catalog-actions .website-action.action-disabled{
+  background:#f4f6f5;color:#77817c;border-color:#d9dfdc;
+  cursor:not-allowed;opacity:1;
+}
+@media(max-width:520px){
+  .catalog-actions{grid-template-columns:1fr}
+}
