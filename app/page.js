@@ -1,5 +1,5 @@
 import { supabase } from '../lib/supabase';
-import { slugify } from '../lib/app-details';
+import { getAppPresentation, slugify } from '../lib/app-details';
 
 export const dynamic = 'force-dynamic';
 
@@ -77,7 +77,7 @@ export default async function Home({ searchParams }) {
               </div>;
             }
             return <a className="app" key={a.id} href={`/apps/${slugify(a.name)}`}>
-              <div className="ico" style={a.icon_url ? { backgroundImage: `url(${a.icon_url})` } : {}}>{!a.icon_url && a.name[0]}</div>
+              <div className="ico" style={a.icon_url ? { backgroundImage: `url(${a.icon_url})` } : {}} aria-label={`${a.name} app icon`}>{!a.icon_url && getAppPresentation(a).icon}</div>
               <b>{a.name}</b>
               <small>{`${Number(a.rating).toFixed(1)} ★`}</small>
             </a>;
