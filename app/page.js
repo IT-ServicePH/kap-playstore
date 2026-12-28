@@ -44,7 +44,7 @@ export default async function Home({ searchParams }) {
   if (showPaylinks) apps.push(PAYLINKS);
 
   return (<>
-    <header>KAP PLAYSTORE</header>
+    <header>MVP PLAYSTORE</header>
     <div className="top">
       <form className="search">
         <input name="q" defaultValue={q} placeholder="Search apps & games" aria-label="Search apps and games" />
