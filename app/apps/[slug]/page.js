@@ -12,11 +12,11 @@ async function findApp(slug) {
 
 export async function generateMetadata({ params }) {
   const app = await findApp(params.slug);
-  if (!app) return { title: 'App not found – KAP Playstore' };
+  if (!app) return { title: 'App not found – MVP PlayStore' };
   return {
-    title: app.name + ' – KAP Playstore',
+    title: app.name + ' – MVP PlayStore',
     description: app.description || 'App details, features and Android APK release.',
-    openGraph: { title: app.name + ' | KAP Playstore', description: app.description || 'Explore this app on KAP Playstore.', type: 'website' },
+    openGraph: { title: app.name + ' | MVP PlayStore', description: app.description || 'Explore this app on MVP PlayStore.', type: 'website' },
   };
 }
 
@@ -30,12 +30,12 @@ export default async function AppDetailsPage({ params }) {
   const isGithubRelease = releaseUrl.includes('github.com') || releaseUrl.includes('githubusercontent.com');
 
   return <main className="app-detail catalog-detail">
-    <a className="back-link" href="/">← KAP Playstore</a>
+    <a className="back-link" href="/">← MVP PlayStore</a>
     <div className="detail-head">
       <div className={'detail-icon detail-icon-' + presentation.accent + (app.icon_url ? ' detail-icon-image' : '')} style={app.icon_url ? { backgroundImage: `url(${app.icon_url})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}} aria-label={`${app.name} app icon`}>{!app.icon_url && presentation.icon}</div>
       <div className="detail-title">
         <h1>{app.name}</h1>
-        <p>{app.developer || 'KAP Playstore Developer'}</p>
+        <p>{app.developer || 'MVP PlayStore Developer'}</p>
         <p>{String(app.category || 'apps').replace(/^./, c => c.toUpperCase())} · {Number(app.rating || 0).toFixed(1)} ★</p>
         <span className="release-badge">{releaseUrl ? 'Android release available' : 'Release link coming soon'}</span>
       </div>
@@ -78,13 +78,13 @@ export default async function AppDetailsPage({ params }) {
     <section className="detail-section">
       <h2>App information</h2>
       <div className="info-grid">
-        <div><small>Developer</small><b>{app.developer || 'KAP Playstore'}</b></div>
+        <div><small>Developer</small><b>{app.developer || 'MVP PlayStore'}</b></div>
         <div><small>Category</small><b>{String(app.category || 'apps').replace(/^./, c => c.toUpperCase())}</b></div>
         <div><small>Rating</small><b>{Number(app.rating || 0).toFixed(1)} / 5</b></div>
         <div><small>Platform</small><b>Android</b></div>
         <div><small>Release</small><b>{releaseUrl ? (isGithubRelease ? 'GitHub Release' : 'APK download link') : 'Not provided yet'}</b></div>
         <div><small>Website</small><b>{websiteUrl ? 'Available' : 'Coming soon'}</b></div>
-        <div><small>Publisher</small><b>KAP Playstore listing</b></div>
+        <div><small>Publisher</small><b>MVP PlayStore listing</b></div>
       </div>
     </section>
     <p className="catalog-disclaimer">App descriptions and previews are provided for catalog information. Always review the publisher and release details before installing an APK.</p>
