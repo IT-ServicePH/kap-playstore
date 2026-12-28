@@ -32,7 +32,7 @@ export default async function AppDetailsPage({ params }) {
   return <main className="app-detail catalog-detail">
     <a className="back-link" href="/">← KAP Playstore</a>
     <div className="detail-head">
-      <div className={'detail-icon detail-icon-' + presentation.accent} aria-hidden="true">{presentation.icon}</div>
+      <div className={'detail-icon detail-icon-' + presentation.accent + (app.icon_url ? ' detail-icon-image' : '')} style={app.icon_url ? { backgroundImage: `url(${app.icon_url})` } : {}} aria-label={`${app.name} app icon`}>{!app.icon_url && presentation.icon}</div>
       <div className="detail-title">
         <h1>{app.name}</h1>
         <p>{app.developer || 'KAP Playstore Developer'}</p>
